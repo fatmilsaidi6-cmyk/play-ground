@@ -1,0 +1,70 @@
+CSE 111 Proposal for a Student Chosen Program
+
+    (This is a proposal. All proposals are written with our best
+    knowledge at the beginning of a project. As we progress from the
+    beginning to the end of a project, we gain more knowledge, and we
+    change some of our proposed ideas. This is part of completing any
+    project and is fine.  However, we still must write a proposal so
+    that our teachers or supervisors know what we intend to do. Please
+    answer each of the following questions to the best of your
+    knowledge.)
+
+1. What is the title of your program?
+Mini SOC Analyst Toolkit
+
+2. What real-world problem will your program address or help to solve?
+The program will help identify suspicious login activity by analyzing security log files. 
+It will read simulated login records, count successful and failed login attempts, and identify IP addresses with repeated failed login attempts. 
+This can help users recognize possible unauthorized access attempts and understand basic security monitoring.
+
+3. What will you learn from developing this program?
+I will learn how to read and process text files, organize information using Python data structures, write reusable functions, and analyze data. 
+I will also learn how to identify suspicious login patterns, generate reports, and write automated tests using pytest. 
+This project will help me understand some basic tasks performed by Security Operations Center (SOC) analysts.
+
+4. What Python modules will your program use?
+collections – to help count login attempts and organize events.
+
+pathlib – to work with file paths.
+
+pytest – to test the program's functions.
+
+    (Some examples are: csv, datetime, functools, matplotlib, math,
+    pandas, pytest, random, requests, and tkinter.)
+
+5. List the names of functions you will need?
+read_logs(filename) – reads the security log file and returns its records.
+
+parse_log_line(line) – extracts the time, username, IP address, and login status from a log entry.
+
+analyze_login_events(events) – counts successful and failed login attempts.
+
+detect_suspicious_ips(events, threshold=3) – identifies IP addresses with three or more failed login attempts.
+
+generate_report(analysis, suspicious_ips) – creates a security report from the analysis results.
+
+save_report(filename, report) – saves the generated report to a text file.
+
+display_report(report) – displays the report in the terminal.
+
+main() – coordinates the program's operations.
+
+    (Remember that the most reusable functions don't get user input and
+    don't print results but instead have parameters and return a result.
+    Functions that get user input and print results are important and do
+    useful work but are not easily reusable.)
+
+    (Remember also that it's hard to test functions that get user input
+    and print results. It's easy to test functions that don't get user
+    input and don't print results but instead have parameters and return
+    a result. Therefore, you should write most of your program functions
+    to have parameters and return a result.)
+
+6. List the names of the test functions you will write.
+test_parse_log_line() – checks whether a log entry is correctly separated into its different parts.
+
+test_analyze_login_events() – checks whether successful and failed login attempts are counted correctly.
+
+test_detect_suspicious_ips() – checks whether IP addresses with repeated failed login attempts are identified correctly.
+
+test_generate_report() – checks whether the security report contains the expected information.

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Serenity Tours | Discover Uganda</title>
+<meta name="description" content="Explore Uganda with Serenity Tours. Discover destinations, group adventures and unforgettable travel experiences.">
+
+<style>
+:root {
+  --green: #073b2b;
+  --dark: #04291f;
+  --gold: #c9a44c;
+  --cream: #fbf8f0;
+  --white: #fff;
+  --text: #26352c;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+a { text-decoration: none; color: inherit; }
+
+img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.section { padding: 85px 0; }
+
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--dark);
+  padding: 13px 27px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: .3s;
+}
+
+.btn:hover {
+  background: #e8d39a;
+  transform: translateY(-3px);
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading h2 {
+  color: var(--green);
+  font-size: 35px;
+  margin: 12px 0;
+}
+
+.section-heading p {
+  max-width: 650px;
+  margin: auto;
+  color: #68736c;
+}
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* NAVIGATION */
+
+header {
+  background: var(--dark);
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+nav {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 24px;
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  display: block;
+  color: white;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 23px;
+  align-items: center;
+}
+
+.nav-links a:hover { color: var(--gold); }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 27px;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg,
+      rgba(2,29,20,.9),
+      rgba(2,29,20,.35)),
+    url("https://images.unsplash.com/photo-1516426122078-c23e76319801?auto=format&fit=crop&w=2000&q=85")
+    center/cover;
+}
+
+.hero-content { max-width: 700px; }
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 75px);
+  line-height: 1.1;
+  margin: 20px 0;
+}
+
+.hero h1 span { color: var(--gold); }
+
+.hero p {
+  font-size: 18px;
+  max-width: 580px;
+  margin-bottom: 30px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn-outline {
+  border: 1px solid white;
+  color: white;
+  padding: 13px 27px;
+  border-radius: 30px;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+}
+
+.about-image {
+  height: 430px;
+  border-radius: 12px;
+}
+
+.about-text h2 {
+  color: var(--green);
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.about-text p {
+  margin-bottom: 16px;
+  color: #68736c;
+}
+
+/* DESTINATIONS */
+
+.destinations { background: #f0f2e9; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 25px;
+}
+
+.destination-card {
+  position: relative;
+  height: 350px;
+  border-radius: 12px;
+  overflow: hidden;
+  color: white;
+}
+
+.destination-card img {
+  height: 100%;
+  transition: .5s;
+}
+
+.destination-card:hover img {
+  transform: scale(1.08);
+}
+
+.destination-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    transparent,
+    rgba(0,0,0,.85)
+  );
+}
+
+.destination-info {
+  position: absolute;
+  bottom: 25px;
+  left: 23px;
+  right: 23px;
+  z-index: 2;
+}
+
+.destination-info h3 {
+  font-size: 25px;
+  margin: 5px 0;
+}
+
+/* TRIPS */
+
+.trip-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 5px 25px rgba(0,0,0,.07);
+}
+
+.trip-card img {
+  height: 220px;
+}
+
+.card-content { padding: 23px; }
+
+.card-content h3 {
+  color: var(--green);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.trip-label {
+  color: #a17c2e;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+/* END PART 1 */
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="container">
+
+<a href="#home" class="logo">
+SERENITY
+<span>TOURS</span>
+</a>
+
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#destinations">Destinations</a></li>
+<li><a href="#trips">Trips</a></li>
+<li><a href="#experiences">Experiences</a></li>
+<li><a href="#gallery">Gallery</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container">
+<div class="hero-content">
+
+<div class="eyebrow">Welcome to Serenity Tours</div>
+
+<h1>
+Discover Uganda.<br>
+<span>Experience More.</span>
+</h1>
+
+<p>
+From refreshing escapes and unforgettable road trips
+to nature, culture and new connections —
+discover more of Uganda with Serenity Tours.
+</p>
+
+<div class="hero-actions">
+<a href="#trips" class="btn">Explore Our Trips</a>
+<a href="#about" class="btn-outline">Discover Serenity</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+<div class="container about-grid">
+
+<img class="about-image"
+src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1000&q=85"
+alt="African landscape">
+
+<div class="about-text">
+
+<div class="eyebrow">Our Story</div>
+
+<h2>Travel is better when we experience it together.</h2>
+
+<p>
+Serenity Tours is a Uganda-focused travel company
+built around the joy of discovering new places,
+meeting people and making memories along the way.
+</p>
+
+<p>
+We bring people together through thoughtfully planned
+group outings, nature escapes, road trips and travel
+experiences.
+</p>
+
+<p>
+Whether you travel with friends, family, colleagues
+or on your own, there is room for you on the journey.
+</p>
+
+<a href="#experiences" class="btn">Discover Our Experiences</a>
+
+</div>
+</div>
+</section>
+
+<!-- DESTINATIONS -->
+
+<section class="section destinations" id="destinations">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">Explore Uganda</div>
+<h2>Discover Amazing Destinations</h2>
+<p>
+From beautiful waterfalls to peaceful lakes and
+extraordinary wildlife, Uganda has something for everyone.
+</p>
+</div>
+
+<div class="card-grid">
+
+<div class="destination-card">
+<img src="https://images.unsplash.com/photo-1547970810-dc1eac37d174?auto=format&fit=crop&w=900&q=85" alt="Murchison Falls">
+<div class="destination-info">
+<h3>Murchison Falls</h3>
+<p>Wildlife • Nature • Waterfalls</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=900&q=85" alt="Sipi Falls">
+<div class="destination-info">
+<h3>Sipi Falls</h3>
+<p>Hiking • Waterfalls • Mountain Views</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85" alt="Busowoko">
+<div class="destination-info">
+<h3>Busowoko Falls</h3>
+<p>Waterfalls • Adventure • Nile</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=85" alt="Lake Bunyonyi">
+<div class="destination-info">
+<h3>Lake Bunyonyi</h3>
+<p>Islands • Relaxation • Nature</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=85" alt="Entebbe">
+<div class="destination-info">
+<h3>Entebbe</h3>
+<p>Beaches • Lakeside • Relaxation</p>
+</div>
+</div>
+
+<div class="destination-card">
+<img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Jinja">
+<div class="destination-info">
+<h3>Jinja</h3>
+<p>Nile • Adventure • Culture</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- TRIPS -->
+
+<section class="section" id="trips">
+<div class="container">
+
+<div class="section-heading">
+<div class="eyebrow">Find Your Next Escape</div>
+<h2>Trips & Travel Packages</h2>
+<p>
+Join one of our scheduled group adventures or
+talk to us about planning a private trip.
+</p>
+</div>
+
+<div class="card-grid">
+
+<div class="trip-card">
+<img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85" alt="Waterfall adventure">
+<div class="card-content">
+<span class="trip-label">NATURE ESCAPE</span>
+<h3>Waterfall Adventures</h3>
+<p>Discover Uganda's beautiful waterfalls and enjoy outdoor activities with fellow travellers.</p>
+</div>
+</div>
+
+<div class="trip-card">
+<img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?auto=format&fit=crop&w=900&q=85" alt="Camping">
+<div class="card-content">
+<span class="trip-label">OUTDOOR EXPERIENCE</span>
+<h3>Camping Getaways</h3>
+<p>Enjoy open skies, campfire moments, music, games and a refreshing break from routine.</p>
+</div>
+</div>
+
+<div class="trip-card">
+<img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=85" alt="Road trip">
+<div class="card-content">
+<span class="trip-label">EXPLORE TOGETHER</span>
+<h3>Road Trips & Getaways</h3>
+<p>Discover new places, enjoy the journey and create memories with friends and new faces.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+</body>
+</html>
